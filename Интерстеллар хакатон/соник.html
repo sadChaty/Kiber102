@@ -1,0 +1,2347 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ИИ Сонник - Психологическая интерпретация снов</title>
+    <style>
+        :root {
+            --primary: #4c1d95;
+            --primary-dark: #3b0764;
+            --primary-light: #7c3aed;
+            --secondary: #0f172a;
+            --dark: #020617;
+            --darker: #000000;
+            --light: #e2e8f0;
+            --accent: #7c3aed;
+            --success: #047857;
+            --warning: #b45309;
+            --error: #b91c1c;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #1e3a8a, #7e22ce, #0c4a6e);
+            color: var(--light);
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+            flex: 1;
+        }
+        
+        /* Header */
+        header {
+            background-color: rgba(2, 6, 23, 0.8);
+            padding: 20px 0;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid rgba(124, 58, 237, 0.3);
+            backdrop-filter: blur(10px);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+        }
+        
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .logo-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--accent), var(--primary));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: white;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(124, 58, 237, 0.3);
+        }
+        
+        .logo-icon::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255,255,255,0.1), transparent);
+            transform: rotate(45deg);
+            animation: shine 3s infinite;
+        }
+        
+        @keyframes shine {
+            0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
+            100% { transform: translateX(100%) translateY(100%) rotate(45deg); }
+        }
+        
+        .logo-text {
+            font-size: 24px;
+            font-weight: 700;
+            background: linear-gradient(90deg, #ffffff, #c4b5fd, #7c3aed);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            position: relative;
+        }
+        
+        .logo-subtitle {
+            font-size: 12px;
+            color: #c4b5fd;
+            opacity: 0.8;
+            margin-top: -2px;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+        
+        nav a {
+            color: var(--light);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            position: relative;
+        }
+        
+        nav a:hover {
+            color: var(--accent);
+        }
+        
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--accent);
+            transition: width 0.3s;
+        }
+        
+        nav a:hover::after {
+            width: 100%;
+        }
+        
+        .auth-buttons {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+        
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .user-avatar {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--accent), var(--primary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: white;
+        }
+        
+        .btn {
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: none;
+            font-size: 14px;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(76, 29, 149, 0.4);
+        }
+        
+        .btn-outline {
+            background-color: transparent;
+            color: var(--light);
+            border: 1px solid rgba(124, 58, 237, 0.5);
+        }
+        
+        .btn-outline:hover {
+            background-color: rgba(124, 58, 237, 0.1);
+            border-color: var(--accent);
+        }
+
+        /* Модальные окна */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .modal-content {
+            background-color: var(--secondary);
+            width: 90%;
+            max-width: 450px;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            animation: modalFadeIn 0.3s;
+        }
+        
+        .modal-content.admin {
+            max-width: 900px;
+            width: 95%;
+        }
+        
+        @keyframes modalFadeIn {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .modal-header {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            padding: 20px;
+            text-align: center;
+            position: relative;
+        }
+        
+        .modal-header h3 {
+            color: white;
+            font-size: 24px;
+        }
+        
+        .close-modal {
+            position: absolute;
+            right: 15px;
+            top: 15px;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 24px;
+            cursor: pointer;
+        }
+        
+        .modal-body {
+            padding: 30px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--light);
+            font-weight: 500;
+        }
+        
+        .form-group input {
+            width: 100%;
+            padding: 12px 15px;
+            border-radius: 8px;
+            border: 1px solid #334155;
+            background-color: var(--dark);
+            color: var(--light);
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+        
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--accent);
+        }
+        
+        .form-footer {
+            text-align: center;
+            margin-top: 20px;
+            color: #94a3b8;
+        }
+        
+        .form-footer a {
+            color: var(--accent);
+            text-decoration: none;
+            cursor: pointer;
+        }
+        
+        .form-footer a:hover {
+            text-decoration: underline;
+        }
+        
+        .error-message {
+            color: var(--error);
+            font-size: 14px;
+            margin-top: 5px;
+            display: none;
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 80px 0;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .hero h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+            background: linear-gradient(to right, #ffffff, #c4b5fd);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            position: relative;
+        }
+        
+        .hero p {
+            font-size: 20px;
+            max-width: 700px;
+            margin: 0 auto 40px;
+            color: #cbd5e1;
+        }
+        
+        /* Chat Section */
+        .chat-section {
+            padding: 40px 0 80px;
+            display: flex;
+            justify-content: center;
+        }
+        
+        .chat-container {
+            width: 100%;
+            max-width: 1100px;
+            background-color: rgba(15, 23, 42, 0.8);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(124, 58, 237, 0.4);
+            backdrop-filter: blur(15px);
+            display: flex;
+            flex-direction: column;
+            height: 700px;
+            position: relative;
+        }
+        
+        /* Живые рамки для чата */
+        .chat-container::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(45deg, 
+                #ffffff, #c4b5fd, #7c3aed, 
+                #ffffff, #c4b5fd, #7c3aed,
+                #ffffff, #c4b5fd, #7c3aed);
+            background-size: 400% 400%;
+            border-radius: 22px;
+            z-index: -1;
+            animation: gradientBorder 8s ease infinite;
+            filter: blur(1px);
+        }
+        
+        .chat-container::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: inherit;
+            border-radius: 20px;
+            z-index: -1;
+        }
+        
+        @keyframes gradientBorder {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        .chat-header {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            padding: 25px;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .chat-header h3 {
+            color: white;
+            font-size: 28px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        .chat-messages {
+            flex: 1;
+            overflow-y: auto;
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            background-color: rgba(2, 6, 23, 0.4);
+            position: relative;
+            z-index: 1;
+        }
+        
+        .message {
+            max-width: 80%;
+            padding: 20px;
+            border-radius: 18px;
+            line-height: 1.5;
+            word-break: break-word;
+            position: relative;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            position: relative;
+            z-index: 1;
+        }
+        
+        /* Живые рамки для сообщений пользователя */
+        .user-message {
+            align-self: flex-end;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: white;
+            border-bottom-right-radius: 5px;
+            position: relative;
+        }
+        
+        .user-message::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(45deg, 
+                #ffffff, #c4b5fd, #7c3aed, 
+                #ffffff, #c4b5fd, #7c3aed);
+            background-size: 400% 400%;
+            border-radius: 20px;
+            z-index: -1;
+            animation: gradientBorder 8s ease infinite;
+            opacity: 0.7;
+        }
+        
+        .user-message::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            border-radius: 18px;
+            border-bottom-right-radius: 5px;
+            z-index: -1;
+        }
+        
+        /* Живые рамки для сообщений бота */
+        .bot-message {
+            align-self: flex-start;
+            background: linear-gradient(135deg, #1e293b, #334155);
+            color: var(--light);
+            border-bottom-left-radius: 5px;
+            border: 1px solid rgba(51, 65, 85, 0.5);
+            position: relative;
+        }
+        
+        .bot-message::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(45deg, 
+                #ffffff, #c4b5fd, #7c3aed, 
+                #ffffff, #c4b5fd, #7c3aed);
+            background-size: 400% 400%;
+            border-radius: 20px;
+            z-index: -1;
+            animation: gradientBorder 8s ease infinite;
+            opacity: 0.4;
+        }
+        
+        .bot-message::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, #1e293b, #334155);
+            border-radius: 18px;
+            border-bottom-left-radius: 5px;
+            z-index: -1;
+        }
+        
+        .message-time {
+            font-size: 12px;
+            opacity: 0.7;
+            margin-top: 8px;
+            text-align: right;
+        }
+        
+        .bot-message .message-time {
+            text-align: left;
+        }
+        
+        .typing-indicator {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            padding: 15px 20px;
+            background: linear-gradient(135deg, #1e293b, #334155);
+            border-radius: 18px;
+            border-bottom-left-radius: 5px;
+            align-self: flex-start;
+            max-width: 80px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .typing-dot {
+            width: 8px;
+            height: 8px;
+            background-color: #94a3b8;
+            border-radius: 50%;
+            animation: typing 1.4s infinite ease-in-out;
+        }
+        
+        .typing-dot:nth-child(1) { animation-delay: -0.32s; }
+        .typing-dot:nth-child(2) { animation-delay: -0.16s; }
+        
+        @keyframes typing {
+            0%, 80%, 100% { transform: scale(0.8); opacity: 0.5; }
+            40% { transform: scale(1); opacity: 1; }
+        }
+        
+        .chat-input-container {
+            display: flex;
+            padding: 25px;
+            background-color: rgba(15, 23, 42, 0.8);
+            border-top: 1px solid rgba(30, 41, 59, 0.5);
+            gap: 15px;
+            align-items: flex-end;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .chat-input {
+            flex: 1;
+            padding: 18px;
+            border: none;
+            border-radius: 12px;
+            background-color: rgba(2, 6, 23, 0.7);
+            color: var(--light);
+            font-size: 16px;
+            border: 1px solid rgba(51, 65, 85, 0.5);
+            resize: none;
+            min-height: 70px;
+            max-height: 150px;
+            transition: all 0.3s;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .chat-input:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 2px rgba(124, 58, 237, 0.2);
+        }
+        
+        .voice-btn {
+            background: rgba(124, 58, 237, 0.2);
+            color: var(--light);
+            border: 1px solid rgba(124, 58, 237, 0.5);
+            border-radius: 12px;
+            padding: 0 20px;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 70px;
+            font-size: 20px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .voice-btn:hover {
+            background: rgba(124, 58, 237, 0.3);
+        }
+        
+        .voice-btn.recording {
+            background: var(--error);
+            border-color: var(--error);
+            animation: pulse 1.5s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(185, 28, 28, 0.7); }
+            70% { box-shadow: 0 0 0 10px rgba(185, 28, 28, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(185, 28, 28, 0); }
+        }
+        
+        .chat-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        
+        .send-btn {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: white;
+            border: none;
+            border-radius: 12px;
+            padding: 0 25px;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 70px;
+            font-size: 20px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .send-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(76, 29, 149, 0.4);
+        }
+        
+        .tts-btn {
+            background: rgba(4, 120, 87, 0.2);
+            color: var(--light);
+            border: 1px solid rgba(4, 120, 87, 0.5);
+            border-radius: 12px;
+            padding: 12px;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .tts-btn:hover {
+            background: rgba(4, 120, 87, 0.3);
+        }
+        
+        .welcome-message {
+            text-align: center;
+            padding: 30px;
+            color: #94a3b8;
+            font-style: italic;
+            font-size: 18px;
+            background: rgba(30, 41, 59, 0.3);
+            border-radius: 12px;
+            margin: 20px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        /* Тарифы */
+        .tariffs {
+            padding: 80px 0;
+            background: linear-gradient(135deg, rgba(30, 41, 59, 0.8), rgba(15, 23, 42, 0.9));
+        }
+        
+        .section-title {
+            text-align: center;
+            font-size: 36px;
+            margin-bottom: 50px;
+            background: linear-gradient(to right, #ffffff, #c4b5fd);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .tariffs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+        
+        .tariff-card {
+            background: linear-gradient(135deg, rgba(30, 41, 59, 0.9), rgba(15, 23, 42, 0.9));
+            padding: 40px 30px;
+            border-radius: 16px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s;
+            border: 1px solid #1e293b;
+            position: relative;
+            text-align: center;
+        }
+        
+        .tariff-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+        }
+        
+        .tariff-card.popular {
+            border: 2px solid var(--accent);
+            transform: scale(1.05);
+        }
+        
+        .tariff-card.popular:hover {
+            transform: scale(1.05) translateY(-8px);
+        }
+        
+        .tariff-card.current {
+            border: 2px solid var(--success);
+            position: relative;
+        }
+        
+        .current-badge {
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: linear-gradient(135deg, var(--success), #059669);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+        
+        .popular-badge {
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: linear-gradient(135deg, var(--accent), var(--primary));
+            color: white;
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+        
+        .tariff-icon {
+            font-size: 48px;
+            margin-bottom: 20px;
+            color: var(--accent);
+        }
+        
+        .tariff-title {
+            font-size: 24px;
+            margin-bottom: 15px;
+            color: var(--light);
+        }
+        
+        .tariff-price {
+            font-size: 36px;
+            font-weight: bold;
+            margin-bottom: 20px;
+            color: var(--light);
+        }
+        
+        .tariff-period {
+            font-size: 16px;
+            color: #94a3b8;
+            margin-bottom: 30px;
+        }
+        
+        .tariff-features {
+            list-style: none;
+            margin-bottom: 30px;
+            text-align: left;
+        }
+        
+        .tariff-features li {
+            margin-bottom: 12px;
+            color: #94a3b8;
+            display: flex;
+            align-items: center;
+        }
+        
+        .tariff-features li::before {
+            content: "✓";
+            color: var(--success);
+            font-weight: bold;
+            margin-right: 10px;
+        }
+        
+        .tariff-features li.disabled {
+            color: #64748b;
+        }
+        
+        .tariff-features li.disabled::before {
+            content: "✗";
+            color: var(--error);
+        }
+        
+        .btn-tariff {
+            padding: 15px 30px;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: none;
+            width: 100%;
+            margin-top: 20px;
+            font-size: 16px;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: rgba(2, 6, 23, 0.9);
+            padding: 30px 0 20px;
+            border-top: 1px solid rgba(30, 41, 59, 0.5);
+            margin-top: auto;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            margin-bottom: 30px;
+        }
+        
+        .footer-column h4 {
+            font-size: 18px;
+            margin-bottom: 20px;
+            color: var(--light);
+        }
+        
+        .footer-column ul {
+            list-style: none;
+        }
+        
+        .footer-column ul li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-column ul li a {
+            color: #94a3b8;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-column ul li a:hover {
+            color: var(--accent);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(30, 41, 59, 0.5);
+            color: #64748b;
+            font-size: 14px;
+        }
+        
+        /* Админ панель */
+        .admin-panel {
+            background: linear-gradient(135deg, rgba(30, 41, 59, 0.9), rgba(15, 23, 42, 0.9));
+            padding: 80px 0;
+            display: none;
+        }
+        
+        .admin-controls {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 30px;
+            gap: 20px;
+        }
+        
+        .admin-search {
+            flex: 1;
+            max-width: 400px;
+        }
+        
+        .admin-search input {
+            width: 100%;
+            padding: 12px 15px;
+            border-radius: 8px;
+            border: 1px solid #334155;
+            background-color: var(--secondary);
+            color: var(--light);
+            font-size: 16px;
+        }
+        
+        .admin-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .stat-card {
+            background: linear-gradient(135deg, rgba(30, 41, 59, 0.9), rgba(15, 23, 42, 0.9));
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+            border: 1px solid #1e293b;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+        }
+        
+        .stat-value {
+            font-size: 32px;
+            font-weight: bold;
+            color: var(--accent);
+            margin-bottom: 5px;
+        }
+        
+        .stat-label {
+            color: #94a3b8;
+            font-size: 14px;
+        }
+        
+        .users-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: linear-gradient(135deg, rgba(30, 41, 59, 0.9), rgba(15, 23, 42, 0.9));
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+        }
+        
+        .users-table th,
+        .users-table td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #1e293b;
+        }
+        
+        .users-table th {
+            background-color: var(--primary);
+            color: white;
+            font-weight: 600;
+        }
+        
+        .users-table tr:hover {
+            background-color: #1e293b;
+        }
+        
+        .user-actions {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .action-btn {
+            padding: 6px 12px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 12px;
+            transition: all 0.3s;
+        }
+        
+        .edit-btn {
+            background-color: var(--warning);
+            color: white;
+        }
+        
+        .delete-btn {
+            background-color: var(--error);
+            color: white;
+        }
+        
+        .action-btn:hover {
+            opacity: 0.8;
+        }
+        
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: var(--dark);
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary);
+            border-radius: 4px;
+        }
+        
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--accent);
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            nav ul {
+                gap: 15px;
+            }
+            
+            .hero h1 {
+                font-size: 36px;
+            }
+            
+            .hero p {
+                font-size: 18px;
+            }
+            
+            .message {
+                max-width: 90%;
+            }
+            
+            .chat-input-container {
+                flex-direction: column;
+            }
+            
+            .chat-actions {
+                flex-direction: row;
+                justify-content: space-between;
+            }
+            
+            .admin-controls {
+                flex-direction: column;
+            }
+            
+            .admin-search {
+                max-width: 100%;
+            }
+            
+            .tariff-card.popular {
+                transform: scale(1);
+            }
+            
+            .tariff-card.popular:hover {
+                transform: translateY(-8px);
+            }
+            
+            .chat-container {
+                height: 600px;
+                max-width: 95%;
+            }
+            
+            .logo-text {
+                font-size: 20px;
+            }
+            
+            .logo-subtitle {
+                font-size: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <a href="#home" class="logo">
+                    <div class="logo-container">
+                        <div class="logo-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M21 12C21 16.9706 16.9706 21 12 21C7.02944 21 3 16.9706 3 12C3 7.02944 7.02944 3 12 3C16.9706 3 21 7.02944 21 12Z" stroke="white" stroke-width="2"/>
+                                <path d="M12 8V12L15 15" stroke="white" stroke-width="2" stroke-linecap="round"/>
+                                <path d="M7 3.33782C8.47087 2.48697 10.1786 2 12 2C17.5228 2 22 6.47715 22 12C22 17.5228 17.5228 22 12 22C6.47715 22 2 17.5228 2 12C2 10.1786 2.48697 8.47087 3.33782 7" stroke="white" stroke-width="2" stroke-linecap="round"/>
+                                <path d="M12 2C13.6569 2 15 3.34315 15 5C15 6.65685 13.6569 8 12 8C10.3431 8 9 6.65685 9 5C9 3.34315 10.3431 2 12 2Z" fill="white"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <div class="logo-text">ИИ Сонник</div>
+                            <div class="logo-subtitle">Психология сновидений</div>
+                        </div>
+                    </div>
+                </a>
+                <nav>
+                    <ul>
+                        <li><a href="#home">Главная</a></li>
+                        <li><a href="#chat">Интерпретация</a></li>
+                        <li><a href="#tariffs">Тарифы</a></li>
+                        <li><a href="#admin" id="adminLink" style="display: none;">Админка</a></li>
+                    </ul>
+                </nav>
+                <div class="auth-buttons" id="authButtons">
+                    <!-- Будет заполнено JavaScript -->
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <h1>Расшифруйте язык вашего подсознания</h1>
+            <p>ИИ Сонник помогает понять скрытые смыслы ваших снов через призму современной психологии. Откройте новые грани самопознания с помощью искусственного интеллекта.</p>
+            <button class="btn btn-primary" id="startChatBtn">Начать диалог</button>
+        </div>
+    </section>
+
+    <!-- Chat Section -->
+    <section class="chat-section" id="chat">
+        <div class="container">
+            <div class="chat-container">
+                <div class="chat-header">
+                    <h3>💬 ИИ Сонник - Психологический анализ снов</h3>
+                </div>
+                <div class="chat-messages" id="chatMessages">
+                    <div class="welcome-message" id="welcomeMessage">
+                        Добро пожаловать! Расскажите мне о своем сне, и я помогу вам понять его психологическое значение на основе современных психологических подходов.
+                    </div>
+                </div>
+                <div class="chat-input-container">
+                    <textarea class="chat-input" id="messageInput" placeholder="Опишите свой сон здесь... Нажмите Enter для отправки, Shift+Enter для новой строки"></textarea>
+                    <div class="chat-actions">
+                        <button class="voice-btn" id="voiceBtn" title="Голосовой ввод">
+                            🎤
+                        </button>
+                        <button class="send-btn" id="sendBtn" title="Отправить">
+                            📤
+                        </button>
+                        <button class="tts-btn" id="ttsBtn" title="Озвучить ответ">
+                            🔊 Озвучить
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tariffs Section -->
+    <section class="tariffs" id="tariffs">
+        <div class="container">
+            <h2 class="section-title">Выберите подходящий тариф</h2>
+            <div class="tariffs-grid" id="tariffsGrid">
+                <!-- Тарифы будут заполнены динамически -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Admin Panel Section -->
+    <section class="admin-panel" id="admin">
+        <div class="container">
+            <h2 class="section-title">Панель администратора</h2>
+            
+            <div class="admin-stats">
+                <div class="stat-card">
+                    <div class="stat-value" id="totalUsers">0</div>
+                    <div class="stat-label">Всего пользователей</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="premiumUsers">0</div>
+                    <div class="stat-label">Премиум пользователей</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="activeUsers">0</div>
+                    <div class="stat-label">Активных сегодня</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="totalDreams">0</div>
+                    <div class="stat-label">Всего снов</div>
+                </div>
+            </div>
+            
+            <div class="admin-controls">
+                <div class="admin-search">
+                    <input type="text" id="adminSearch" placeholder="Поиск пользователей...">
+                </div>
+                <div>
+                    <button class="btn btn-primary" id="exportDataBtn">Экспорт данных</button>
+                    <button class="btn btn-outline" id="refreshDataBtn">Обновить</button>
+                </div>
+            </div>
+            
+            <div class="users-table-container">
+                <table class="users-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Имя</th>
+                            <th>Телефон</th>
+                            <th>Тариф</th>
+                            <th>Дата регистрации</th>
+                            <th>Кол-во снов</th>
+                            <th>Действия</th>
+                        </tr>
+                    </thead>
+                    <tbody id="usersTableBody">
+                        <!-- Данные будут заполнены через JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h4>ИИ Сонник</h4>
+                    <ul>
+                        <li><a href="#home">Главная</a></li>
+                        <li><a href="#chat">Интерпретация</a></li>
+                        <li><a href="#tariffs">Тарифы</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>Контакты</h4>
+                    <ul>
+                        <li><a href="mailto:info@iidream.com">info@iidream.com</a></li>
+                        <li><a href="https://t.me/IISinikBot?start=hello">Telegram: @IISonnikBot</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                &copy; 2025 ИИ Сонник. Все права защищены.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Login Modal -->
+    <div class="modal" id="loginModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Вход в аккаунт</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="phone">Номер телефона</label>
+                    <input type="tel" id="phone" placeholder="+7 (XXX) XXX-XX-XX" required>
+                </div>
+                <div class="form-group">
+                    <label for="password">Пароль</label>
+                    <input type="password" id="password" placeholder="Введите пароль" required>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Войти</button>
+            </form>
+            <div class="form-footer">
+                <p>Нет аккаунта? <a href="#" id="switchToRegister">Зарегистрироваться</a></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Register Modal -->
+    <div class="modal" id="registerModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Регистрация</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            <form id="registerForm">
+                <div class="form-group">
+                    <label for="regName">Имя</label>
+                    <input type="text" id="regName" placeholder="Ваше имя" required>
+                </div>
+                <div class="form-group">
+                    <label for="regBirthdate">Дата рождения</label>
+                    <input type="date" id="regBirthdate" required>
+                </div>
+                <div class="form-group">
+                    <label for="regPhone">Номер телефона</label>
+                    <input type="tel" id="regPhone" placeholder="+7 (XXX) XXX-XX-XX" required>
+                </div>
+                <div class="form-group">
+                    <label for="regPassword">Пароль</label>
+                    <input type="password" id="regPassword" placeholder="Придумайте пароль" required>
+                </div>
+                <div class="form-group">
+                    <label for="regConfirmPassword">Подтвердите пароль</label>
+                    <input type="password" id="regConfirmPassword" placeholder="Повторите пароль" required>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Зарегистрироваться</button>
+            </form>
+            <div class="form-footer">
+                <p>Уже есть аккаунт? <a href="#" id="switchToLogin">Войти</a></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Payment Modal -->
+    <div class="modal" id="paymentModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Оформление подписки</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div id="paymentContent">
+                    <!-- Содержимое будет заполнено динамически -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin Login Modal -->
+    <div class="modal" id="adminLoginModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Вход в админ-панель</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            <form id="adminLoginForm">
+                <div class="form-group">
+                    <label for="adminUsername">Логин</label>
+                    <input type="text" id="adminUsername" placeholder="Введите логин" required>
+                </div>
+                <div class="form-group">
+                    <label for="adminPassword">Пароль</label>
+                    <input type="password" id="adminPassword" placeholder="Введите пароль" required>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Войти как администратор</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Состояние приложения
+        let currentUser = null;
+        let isAuthenticated = false;
+        let isAdmin = false;
+        let users = JSON.parse(localStorage.getItem('users')) || [];
+        let dreams = JSON.parse(localStorage.getItem('dreams')) || {};
+        let recognition = null;
+        let synthesis = null;
+        let isRecording = false;
+        let conversationHistory = [];
+
+        // Админ пользователь по умолчанию
+        const ADMIN_CREDENTIALS = {
+            username: 'admin',
+            password: 'admin123'
+        };
+
+        // База знаний по психологии снов
+        const DREAM_KNOWLEDGE_BASE = {
+            // Общие символы и их интерпретации
+            symbols: {
+                'вода': 'Вода в снах часто символизирует эмоции, подсознание и поток жизни. Чистая вода может означать ясность чувств, а мутная - эмоциональную неопределенность.',
+                'дом': 'Дом обычно представляет вашу личность или внутренний мир. Разные комнаты могут символизировать различные аспекты вашей жизни.',
+                'полет': 'Сны о полете часто связаны со свободой, стремлением к независимости или желанием уйти от проблем.',
+                'падение': 'Падение может указывать на чувство потери контроля, страхи или неуверенность в какой-то ситуации.',
+                'погоня': 'Бегство от кого-то или чего-то часто означает уход от проблем или нежелание сталкиваться с определенными аспектами жизни.',
+                'зубы': 'Сны о выпадающих зубах могут быть связаны с беспокойством о внешности, страхом старения или чувством беспомощности.',
+                'смерть': 'Смерть во сне редко предсказывает реальную смерть. Чаще это символизирует конец чего-то и начало нового этапа.',
+                'деньги': 'Деньги могут символизировать ценность, самооценку или эмоциональные ресурсы.',
+                'дети': 'Дети во сне часто представляют вашего внутреннего ребенка, новые начинания или уязвимые аспекты личности.',
+                'животные': 'Разные животные могут символизировать инстинкты, черты характера или эмоциональные состояния.'
+            },
+            
+            // Психологические подходы
+            approaches: {
+                'фрейд': 'Согласно Фрейду, сны - это королевская дорога к бессознательному, где скрытые желания и конфликты находят символическое выражение.',
+                'юнг': 'Юнг рассматривал сны как компенсаторную функцию психики, помогающую восстановить психологический баланс и указывающую на процесс индивидуации.',
+                'гештальт': 'В гештальт-терапии каждый элемент сна рассматривается как проекция какой-то части личности сновидца.',
+                'когнитивный': 'Когнитивный подход фокусируется на том, как сны отражают наши мыслительные паттерны и способы обработки информации.'
+            },
+            
+            // Эмоциональные состояния
+            emotions: {
+                'страх': 'Страх во сне может указывать на неразрешенные тревоги или ситуации, в которых вы чувствуете угрозу.',
+                'радость': 'Радостные сны часто отражают удовлетворение, гармонию или реализацию желаний.',
+                'гнев': 'Гнев во сне может сигнализировать о подавленных чувствах или невыраженных конфликтах.',
+                'грусть': 'Печальные сны могут быть связаны с процессом переживания утраты или неудовлетворенностью.',
+                'удивление': 'Неожиданные события во сне часто отражают непредвиденные изменения в жизни.'
+            }
+        };
+
+        // Тарифы и их возможности
+        const TARIFFS = {
+            basic: {
+                name: 'Базовый',
+                price: 0,
+                period: 'навсегда',
+                features: {
+                    monthlyInterpretations: 5,
+                    extendedAnalysis: false,
+                    fullHistory: false,
+                    personalRecommendations: false,
+                    prioritySupport: false
+                }
+            },
+            premium: {
+                name: 'Премиум',
+                price: 499,
+                period: 'в месяц',
+                features: {
+                    monthlyInterpretations: Infinity,
+                    extendedAnalysis: true,
+                    fullHistory: true,
+                    personalRecommendations: true,
+                    prioritySupport: true
+                }
+            },
+            yearly: {
+                name: 'Годовой',
+                price: 4990,
+                period: 'в год',
+                features: {
+                    monthlyInterpretations: Infinity,
+                    extendedAnalysis: true,
+                    fullHistory: true,
+                    personalRecommendations: true,
+                    prioritySupport: true
+                }
+            }
+        };
+
+        // DOM Elements
+        const authButtons = document.getElementById('authButtons');
+        const loginModal = document.getElementById('loginModal');
+        const registerModal = document.getElementById('registerModal');
+        const adminLoginModal = document.getElementById('adminLoginModal');
+        const paymentModal = document.getElementById('paymentModal');
+        const closeModalButtons = document.querySelectorAll('.close-modal');
+        const startChatBtn = document.getElementById('startChatBtn');
+        const chatMessages = document.getElementById('chatMessages');
+        const messageInput = document.getElementById('messageInput');
+        const sendBtn = document.getElementById('sendBtn');
+        const voiceBtn = document.getElementById('voiceBtn');
+        const ttsBtn = document.getElementById('ttsBtn');
+        const welcomeMessage = document.getElementById('welcomeMessage');
+        const loginForm = document.getElementById('loginForm');
+        const registerForm = document.getElementById('registerForm');
+        const adminLoginForm = document.getElementById('adminLoginForm');
+        const switchToRegister = document.getElementById('switchToRegister');
+        const switchToLogin = document.getElementById('switchToLogin');
+        const adminLink = document.getElementById('adminLink');
+        const adminPanel = document.getElementById('admin');
+        const usersTableBody = document.getElementById('usersTableBody');
+        const adminSearch = document.getElementById('adminSearch');
+        const exportDataBtn = document.getElementById('exportDataBtn');
+        const refreshDataBtn = document.getElementById('refreshDataBtn');
+        const totalUsersEl = document.getElementById('totalUsers');
+        const premiumUsersEl = document.getElementById('premiumUsers');
+        const activeUsersEl = document.getElementById('activeUsers');
+        const totalDreamsEl = document.getElementById('totalDreams');
+        const paymentContent = document.getElementById('paymentContent');
+        const tariffsGrid = document.getElementById('tariffsGrid');
+
+        // Инициализация приложения
+        function initApp() {
+            // Создаем тестовых пользователей, если их нет
+            if (users.length === 0) {
+                createTestUsers();
+            }
+            
+            checkAuthStatus();
+            initUI();
+            renderTariffs();
+        }
+
+        // Создание тестовых пользователей
+        function createTestUsers() {
+            const testUsers = [
+                {
+                    id: 1,
+                    name: "Иван Петров",
+                    phone: "+79161234567",
+                    birthdate: "1990-05-15",
+                    password: "password123",
+                    tariff: "premium",
+                    registrationDate: "2024-01-15",
+                    lastActive: "2024-03-20",
+                    dreamCount: 12,
+                    monthlyUsage: 0
+                },
+                {
+                    id: 2,
+                    name: "Мария Сидорова",
+                    phone: "+79162345678",
+                    birthdate: "1985-08-22",
+                    password: "password123",
+                    tariff: "basic",
+                    registrationDate: "2024-02-10",
+                    lastActive: "2024-03-19",
+                    dreamCount: 5,
+                    monthlyUsage: 3
+                },
+                {
+                    id: 3,
+                    name: "Алексей Козлов",
+                    phone: "+79163456789",
+                    birthdate: "1992-11-03",
+                    password: "password123",
+                    tariff: "yearly",
+                    registrationDate: "2024-03-01",
+                    lastActive: "2024-03-20",
+                    dreamCount: 8,
+                    monthlyUsage: 0
+                }
+            ];
+            
+            users = testUsers;
+            localStorage.setItem('users', JSON.stringify(users));
+        }
+
+        // Рендеринг тарифов
+        function renderTariffs() {
+            tariffsGrid.innerHTML = '';
+            
+            Object.entries(TARIFFS).forEach(([tariffKey, tariff], index) => {
+                const isCurrent = currentUser && currentUser.tariff === tariffKey;
+                const isPopular = tariffKey === 'premium';
+                
+                const tariffCard = document.createElement('div');
+                tariffCard.className = `tariff-card ${isPopular ? 'popular' : ''} ${isCurrent ? 'current' : ''}`;
+                
+                let badges = '';
+                if (isCurrent) {
+                    badges += '<div class="current-badge">Текущий тариф</div>';
+                }
+                if (isPopular) {
+                    badges += '<div class="popular-badge">Популярный</div>';
+                }
+                
+                const featuresList = Object.entries(tariff.features).map(([key, value]) => {
+                    let featureText = '';
+                    switch(key) {
+                        case 'monthlyInterpretations':
+                            featureText = value === Infinity ? 
+                                'Неограниченное количество интерпретаций' : 
+                                `${value} интерпретаций в месяц`;
+                            break;
+                        case 'extendedAnalysis':
+                            featureText = value ? 
+                                'Расширенная психологическая аналитика' : 
+                                'Базовая психологическая аналитика';
+                            break;
+                        case 'fullHistory':
+                            featureText = value ? 
+                                'Полная история всех снов' : 
+                                'История последних 10 снов';
+                            break;
+                        case 'personalRecommendations':
+                            featureText = value ? 
+                                'Персональные рекомендации' : 
+                                'Без персональных рекомендаций';
+                            break;
+                        case 'prioritySupport':
+                            featureText = value ? 
+                                'Приоритетная поддержка 24/7' : 
+                                'Стандартная поддержка';
+                            break;
+                    }
+                    
+                    return `<li class="${value ? '' : 'disabled'}">${featureText}</li>`;
+                }).join('');
+                
+                let buttonText = '';
+                let buttonClass = '';
+                let onClickHandler = '';
+                
+                if (isCurrent) {
+                    buttonText = 'Текущий тариф';
+                    buttonClass = 'btn-tariff btn-outline';
+                    buttonClass += ' disabled';
+                    onClickHandler = '';
+                } else if (tariffKey === 'basic') {
+                    buttonText = 'Выбрать бесплатно';
+                    buttonClass = 'btn-tariff btn-outline';
+                    onClickHandler = `selectTariff('${tariffKey}')`;
+                } else {
+                    buttonText = `Выбрать ${tariff.name}`;
+                    buttonClass = 'btn-tariff btn-primary';
+                    onClickHandler = `selectTariff('${tariffKey}')`;
+                }
+                
+                tariffCard.innerHTML = `
+                    ${badges}
+                    <div class="tariff-icon">${tariffKey === 'basic' ? '🌙' : tariffKey === 'premium' ? '✨' : '⭐'}</div>
+                    <h3 class="tariff-title">${tariff.name}</h3>
+                    <div class="tariff-price">${tariff.price === 0 ? 'Бесплатно' : `${tariff.price} ₽`}</div>
+                    <div class="tariff-period">${tariff.period}</div>
+                    <ul class="tariff-features">
+                        ${featuresList}
+                    </ul>
+                    <button class="${buttonClass}" ${onClickHandler ? `onclick="${onClickHandler}"` : 'disabled'}>
+                        ${buttonText}
+                    </button>
+                `;
+                
+                tariffsGrid.appendChild(tariffCard);
+            });
+        }
+
+        // Инициализация интерфейса
+        function initUI() {
+            updateAuthUI();
+            if (isAuthenticated) {
+                welcomeMessage.textContent = `Добро пожаловать, ${currentUser.name}! Расскажите мне о своем сне, и я помогу вам понять его психологическое значение.`;
+                loadUserDreams();
+                updateUserTariffInfo();
+            }
+            updateAdminAccess();
+        }
+
+        // Обновление интерфейса авторизации
+        function updateAuthUI() {
+            if (isAuthenticated && currentUser) {
+                authButtons.innerHTML = `
+                    <div class="user-info">
+                        <div class="user-avatar">${currentUser.name.charAt(0).toUpperCase()}</div>
+                        <span>${currentUser.name}</span>
+                    </div>
+                    <button class="btn btn-outline" id="logoutBtn">Выйти</button>
+                `;
+                document.getElementById('logoutBtn').addEventListener('click', logout);
+            } else {
+                authButtons.innerHTML = `
+                    <button class="btn btn-outline" id="loginBtn">Войти</button>
+                    <button class="btn btn-primary" id="registerBtn">Регистрация</button>
+                    <button class="btn btn-outline" id="adminAccessBtn" style="font-size: 12px; padding: 8px 12px;">Админ</button>
+                `;
+                document.getElementById('loginBtn').addEventListener('click', () => openModal(loginModal));
+                document.getElementById('registerBtn').addEventListener('click', () => openModal(registerModal));
+                document.getElementById('adminAccessBtn').addEventListener('click', () => openModal(adminLoginModal));
+            }
+        }
+
+        // Обновление информации о тарифе пользователя
+        function updateUserTariffInfo() {
+            if (!currentUser) return;
+            
+            const tariff = TARIFFS[currentUser.tariff] || TARIFFS.basic;
+            let usageInfo = document.getElementById('usageInfo');
+            
+            if (!usageInfo) {
+                usageInfo = document.createElement('div');
+                usageInfo.id = 'usageInfo';
+                usageInfo.style.cssText = 'text-align: center; padding: 10px; background: rgba(124, 58, 237, 0.1); border-radius: 8px; margin-bottom: 15px;';
+                chatMessages.parentNode.insertBefore(usageInfo, chatMessages);
+            }
+            
+            if (tariff.features.monthlyInterpretations === Infinity) {
+                usageInfo.innerHTML = `
+                    <strong>Тариф: ${tariff.name}</strong> | Неограниченное количество интерпретаций
+                    <br><button class="btn btn-primary" style="padding: 5px 10px; font-size: 12px; margin-top: 5px;" onclick="document.getElementById('tariffs').scrollIntoView({behavior: 'smooth'})">Изменить тариф</button>
+                `;
+            } else {
+                const remaining = tariff.features.monthlyInterpretations - (currentUser.monthlyUsage || 0);
+                usageInfo.innerHTML = `
+                    <strong>Тариф: ${tariff.name}</strong> | Осталось интерпретаций: ${remaining}/${tariff.features.monthlyInterpretations}
+                    ${remaining === 0 ? '<br><span style="color: var(--error);">Лимит исчерпан</span>' : ''}
+                    <br><button class="btn btn-primary" style="padding: 5px 10px; font-size: 12px; margin-top: 5px;" onclick="document.getElementById('tariffs').scrollIntoView({behavior: 'smooth'})">Изменить тариф</button>
+                `;
+            }
+        }
+
+        // Обновление доступа к админке
+        function updateAdminAccess() {
+            if (isAdmin) {
+                adminLink.style.display = 'block';
+                adminPanel.style.display = 'block';
+                updateAdminPanel();
+            } else {
+                adminLink.style.display = 'none';
+                adminPanel.style.display = 'none';
+            }
+        }
+
+        // Функции авторизации
+        function login(userData) {
+            currentUser = userData;
+            isAuthenticated = true;
+            localStorage.setItem('currentUser', JSON.stringify(userData));
+            initUI();
+            renderTariffs();
+            closeModal(loginModal);
+            showNotification(`Добро пожаловать, ${userData.name}!`, 'success');
+        }
+
+        function adminLogin() {
+            isAdmin = true;
+            initUI();
+            renderTariffs();
+            closeModal(adminLoginModal);
+            showNotification('Вы вошли в админ-панель!', 'success');
+        }
+
+        function logout() {
+            currentUser = null;
+            isAuthenticated = false;
+            isAdmin = false;
+            localStorage.removeItem('currentUser');
+            initUI();
+            renderTariffs();
+            showNotification('Вы вышли из системы', 'info');
+        }
+
+        function register(userData) {
+            const newUser = {
+                id: users.length > 0 ? Math.max(...users.map(u => u.id)) + 1 : 1,
+                ...userData,
+                tariff: 'basic',
+                registrationDate: new Date().toISOString().split('T')[0],
+                lastActive: new Date().toISOString(),
+                monthlyUsage: 0
+            };
+            
+            users.push(newUser);
+            localStorage.setItem('users', JSON.stringify(users));
+            
+            currentUser = newUser;
+            isAuthenticated = true;
+            localStorage.setItem('currentUser', JSON.stringify(newUser));
+            initUI();
+            renderTariffs();
+            closeModal(registerModal);
+            showNotification('Регистрация прошла успешно!', 'success');
+        }
+
+        // Проверка авторизации при загрузке
+        function checkAuthStatus() {
+            const savedUser = localStorage.getItem('currentUser');
+            if (savedUser) {
+                currentUser = JSON.parse(savedUser);
+                isAuthenticated = true;
+            }
+        }
+
+        // Загрузка снов пользователя
+        function loadUserDreams() {
+            if (!currentUser) return;
+            
+            const userDreams = dreams[currentUser.id] || [];
+            if (userDreams.length > 0) {
+                // Показываем последний сон
+                const lastDream = userDreams[userDreams.length - 1];
+                addMessage(lastDream.dream, 'user', lastDream.timestamp);
+                addMessage(lastDream.interpretation, 'bot', lastDream.timestamp);
+            }
+        }
+
+        // Добавление сообщения в чат
+        function addMessage(text, sender, timestamp = null) {
+            if (welcomeMessage.style.display !== 'none') {
+                welcomeMessage.style.display = 'none';
+            }
+            
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message ${sender}-message`;
+            
+            const messageText = document.createElement('div');
+            messageText.textContent = text;
+            messageDiv.appendChild(messageText);
+            
+            const timeDiv = document.createElement('div');
+            timeDiv.className = 'message-time';
+            timeDiv.textContent = timestamp ? formatTime(timestamp) : formatTime(new Date());
+            messageDiv.appendChild(timeDiv);
+            
+            chatMessages.appendChild(messageDiv);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+            
+            // Добавляем в историю разговора
+            if (sender === 'user' || sender === 'bot') {
+                conversationHistory.push({
+                    role: sender === 'user' ? 'user' : 'assistant',
+                    content: text,
+                    timestamp: timestamp || new Date().toISOString()
+                });
+                
+                // Ограничиваем историю последними 10 сообщениями для контекста
+                if (conversationHistory.length > 10) {
+                    conversationHistory = conversationHistory.slice(-10);
+                }
+            }
+        }
+
+        // Показать индикатор набора текста
+        function showTypingIndicator() {
+            const typingDiv = document.createElement('div');
+            typingDiv.className = 'typing-indicator';
+            typingDiv.id = 'typingIndicator';
+            typingDiv.innerHTML = `
+                <div class="typing-dot"></div>
+                <div class="typing-dot"></div>
+                <div class="typing-dot"></div>
+            `;
+            chatMessages.appendChild(typingDiv);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        // Скрыть индикатор набора текста
+        function hideTypingIndicator() {
+            const typingIndicator = document.getElementById('typingIndicator');
+            if (typingIndicator) {
+                typingIndicator.remove();
+            }
+        }
+
+        // Форматирование времени
+        function formatTime(date) {
+            if (typeof date === 'string') {
+                date = new Date(date);
+            }
+            return date.toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' });
+        }
+
+        // Отправка сообщения
+        function sendMessage() {
+            const message = messageInput.value.trim();
+            if (!message) return;
+            
+            if (!isAuthenticated) {
+                showNotification('Пожалуйста, войдите в систему для использования ИИ Сонника', 'warning');
+                openModal(loginModal);
+                return;
+            }
+            
+            // Проверяем лимиты тарифа
+            const tariff = TARIFFS[currentUser.tariff] || TARIFFS.basic;
+            if (tariff.features.monthlyInterpretations !== Infinity) {
+                const remaining = tariff.features.monthlyInterpretations - (currentUser.monthlyUsage || 0);
+                if (remaining <= 0) {
+                    showNotification('Вы исчерпали лимит интерпретаций для вашего тарифа. Пожалуйста, улучшите тариф.', 'error');
+                    document.getElementById('tariffs').scrollIntoView({behavior: 'smooth'});
+                    return;
+                }
+            }
+            
+            addMessage(message, 'user');
+            messageInput.value = '';
+            
+            // Обновляем использование
+            if (currentUser.tariff === 'basic') {
+                currentUser.monthlyUsage = (currentUser.monthlyUsage || 0) + 1;
+                // Обновляем пользователя в базе
+                const userIndex = users.findIndex(u => u.id === currentUser.id);
+                if (userIndex !== -1) {
+                    users[userIndex] = currentUser;
+                    localStorage.setItem('users', JSON.stringify(users));
+                }
+                updateUserTariffInfo();
+            }
+            
+            // Показываем индикатор набора текста
+            showTypingIndicator();
+            
+            // Генерируем ответ ИИ
+            setTimeout(() => {
+                hideTypingIndicator();
+                const interpretation = generateAIResponse(message);
+                addMessage(interpretation, 'bot');
+                
+                // Сохраняем сон в историю
+                saveDream(message, interpretation);
+            }, 2000 + Math.random() * 2000); // Случайная задержка для реалистичности
+        }
+
+        // Генерация ответа ИИ
+        function generateAIResponse(userMessage) {
+            const message = userMessage.toLowerCase();
+            
+            // Анализ ключевых слов и тем
+            const detectedSymbols = [];
+            const detectedEmotions = [];
+            let psychologicalApproach = null;
+            
+            // Поиск символов
+            Object.keys(DREAM_KNOWLEDGE_BASE.symbols).forEach(symbol => {
+                if (message.includes(symbol)) {
+                    detectedSymbols.push(symbol);
+                }
+            });
+            
+            // Поиск эмоций
+            Object.keys(DREAM_KNOWLEDGE_BASE.emotions).forEach(emotion => {
+                if (message.includes(emotion)) {
+                    detectedEmotions.push(emotion);
+                }
+            });
+            
+            // Определение психологического подхода на основе контекста
+            if (message.includes('желание') || message.includes('секс') || message.includes('родитель')) {
+                psychologicalApproach = 'фрейд';
+            } else if (message.includes('архетип') || message.includes('тень') || message.includes('самость')) {
+                psychologicalApproach = 'юнг';
+            } else if (message.includes('часть') || message.includes('проекция') || message.includes('осознанность')) {
+                psychologicalApproach = 'гештальт';
+            } else {
+                // Случайный выбор подхода для разнообразия
+                const approaches = Object.keys(DREAM_KNOWLEDGE_BASE.approaches);
+                psychologicalApproach = approaches[Math.floor(Math.random() * approaches.length)];
+            }
+            
+            // Построение ответа
+            let response = '';
+            
+            // Приветственное сообщение для первого взаимодействия
+            if (conversationHistory.length <= 2) {
+                response += `Приветствую, ${currentUser ? currentUser.name : 'друг'}! Я - ИИ психолог, специализирующийся на анализе сновидений. `;
+            }
+            
+            // Основная интерпретация
+            if (detectedSymbols.length > 0) {
+                response += `Интересно, что в вашем сне присутствуют символы: ${detectedSymbols.join(', ')}. `;
+                detectedSymbols.forEach(symbol => {
+                    response += `${DREAM_KNOWLEDGE_BASE.symbols[symbol]} `;
+                });
+            }
+            
+            // Анализ эмоций
+            if (detectedEmotions.length > 0) {
+                response += `Я заметил, что в описании присутствуют эмоции ${detectedEmotions.join(', ')}. `;
+                detectedEmotions.forEach(emotion => {
+                    response += `${DREAM_KNOWLEDGE_BASE.emotions[emotion]} `;
+                });
+            }
+            
+            // Психологический подход
+            response += `С точки зрения ${psychologicalApproach === 'фрейд' ? 'психоанализа Фрейда' : psychologicalApproach === 'юнг' ? 'аналитической психологии Юнга' : psychologicalApproach === 'гештальт' ? 'гештальт-подхода' : 'когнитивного подхода'}, ${DREAM_KNOWLEDGE_BASE.approaches[psychologicalApproach]} `;
+            
+            // Персонализация на основе возраста
+            if (currentUser) {
+                const age = calculateAge(currentUser.birthdate);
+                if (age < 25) {
+                    response += `Учитывая ваш возраст, этот сон может отражать процессы самоопределения и поиска своего места в жизни. `;
+                } else if (age > 40) {
+                    response += `В вашем возрасте такие сны часто связаны с переосмыслением жизненных ценностей и приоритетов. `;
+                } else {
+                    response += `На вашем жизненном этапе подобные сны могут быть связаны с вопросами карьеры, отношений или личностного роста. `;
+                }
+            }
+            
+            // Рекомендации
+            response += `Рекомендую обратить внимание на то, какие чувства вызывает у вас этот сон при пробуждении. Попробуйте вести дневник снов для более глубокого самопознания.`;
+            
+            // Если не удалось определить конкретные символы
+            if (detectedSymbols.length === 0) {
+                response = `Спасибо за описание сна. На основе психологического анализа, ваш сон может отражать внутренние процессы интеграции опыта и адаптации к изменениям. ${DREAM_KNOWLEDGE_BASE.approaches[psychologicalApproach]} Важно обратить внимание на эмоциональный фон сна и то, как он резонирует с вашим текущим жизненным контекстом.`;
+            }
+            
+            return response;
+        }
+
+        // Расчет возраста
+        function calculateAge(birthdate) {
+            const birthDate = new Date(birthdate);
+            const today = new Date();
+            let age = today.getFullYear() - birthDate.getFullYear();
+            const monthDiff = today.getMonth() - birthDate.getMonth();
+            
+            if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < birthDate.getDate())) {
+                age--;
+            }
+            
+            return age;
+        }
+
+        // Сохранение сна
+        function saveDream(dreamText, interpretation) {
+            if (!currentUser) return;
+            
+            const dream = {
+                id: dreams[currentUser.id] ? dreams[currentUser.id].length + 1 : 1,
+                dream: dreamText,
+                interpretation: interpretation,
+                timestamp: new Date().toISOString()
+            };
+            
+            if (!dreams[currentUser.id]) {
+                dreams[currentUser.id] = [];
+            }
+            
+            dreams[currentUser.id].push(dream);
+            localStorage.setItem('dreams', JSON.stringify(dreams));
+        }
+
+        // Выбор тарифа
+        function selectTariff(tariffType) {
+            if (!isAuthenticated) {
+                showNotification('Пожалуйста, войдите в систему для выбора тарифа', 'warning');
+                openModal(loginModal);
+                return;
+            }
+            
+            const tariff = TARIFFS[tariffType];
+            
+            if (tariffType === 'basic') {
+                // Бесплатный тариф
+                currentUser.tariff = 'basic';
+                currentUser.monthlyUsage = 0;
+                
+                // Обновляем пользователя в базе
+                const userIndex = users.findIndex(u => u.id === currentUser.id);
+                if (userIndex !== -1) {
+                    users[userIndex] = currentUser;
+                    localStorage.setItem('users', JSON.stringify(users));
+                }
+                
+                localStorage.setItem('currentUser', JSON.stringify(currentUser));
+                updateUserTariffInfo();
+                renderTariffs();
+                showNotification('Тариф успешно изменен на Базовый!', 'success');
+                return;
+            }
+            
+            // Платные тарифы - показываем модальное окно оплаты
+            showPaymentModal(tariffType, tariff);
+        }
+
+        // Показ модального окна оплаты
+        function showPaymentModal(tariffType, tariff) {
+            paymentContent.innerHTML = `
+                <div style="text-align: center; margin-bottom: 20px;">
+                    <h3>Оформление подписки "${tariff.name}"</h3>
+                    <p style="font-size: 24px; font-weight: bold; color: var(--accent); margin: 10px 0;">${tariff.price} ₽</p>
+                    <p style="color: #94a3b8;">${tariff.period}</p>
+                </div>
+                
+                <div style="background: rgba(124, 58, 237, 0.1); padding: 15px; border-radius: 8px; margin-bottom: 20px;">
+                    <h4 style="margin-bottom: 10px;">Включает:</h4>
+                    <ul style="text-align: left; color: #cbd5e1;">
+                        <li>${tariff.features.monthlyInterpretations === Infinity ? 'Неограниченное количество интерпретаций' : `${tariff.features.monthlyInterpretations} интерпретаций в месяц`}</li>
+                        <li>${tariff.features.extendedAnalysis ? 'Расширенная психологическая аналитика' : 'Базовая психологическая аналитика'}</li>
+                        <li>${tariff.features.fullHistory ? 'Полная история всех снов' : 'История последних 10 снов'}</li>
+                        <li>${tariff.features.personalRecommendations ? 'Персональные рекомендации' : 'Без персональных рекомендаций'}</li>
+                        <li>${tariff.features.prioritySupport ? 'Приоритетная поддержка' : 'Стандартная поддержка'}</li>
+                    </ul>
+                </div>
+                
+                <div style="margin-bottom: 20px;">
+                    <h4 style="margin-bottom: 10px;">Способ оплата:</h4>
+                    <div style="display: flex; gap: 10px; margin-bottom: 15px;">
+                        <button class="btn btn-outline" style="flex: 1;" onclick="processPayment('${tariffType}', 'card')">💳 Банковская карта</button>
+                        <button class="btn btn-outline" style="flex: 1;" onclick="processPayment('${tariffType}', 'yoomoney')">ЮMoney</button>
+                    </div>
+                    <button class="btn btn-outline" style="width: 100%;" onclick="processPayment('${tariffType}', 'sbp')">СБП</button>
+                </div>
+                
+                <button class="btn btn-primary" style="width: 100%;" onclick="processPayment('${tariffType}', 'test')">Тестовый платеж (для демо)</button>
+            `;
+            
+            openModal(paymentModal);
+        }
+
+        // Обработка платежа
+        function processPayment(tariffType, paymentMethod) {
+            // В реальном приложении здесь будет интеграция с платежной системой
+            // Для демо просто имитируем успешный платеж
+            
+            setTimeout(() => {
+                // Обновляем тариф пользователя
+                currentUser.tariff = tariffType;
+                currentUser.monthlyUsage = 0;
+                
+                // Обновляем пользователя в базе
+                const userIndex = users.findIndex(u => u.id === currentUser.id);
+                if (userIndex !== -1) {
+                    users[userIndex] = currentUser;
+                    localStorage.setItem('users', JSON.stringify(users));
+                }
+                
+                localStorage.setItem('currentUser', JSON.stringify(currentUser));
+                
+                closeModal(paymentModal);
+                updateUserTariffInfo();
+                renderTariffs();
+                showNotification(`Поздравляем! Вы успешно оформили подписку "${TARIFFS[tariffType].name}"!`, 'success');
+            }, 1500);
+        }
+
+        // Обновление админ-панели
+        function updateAdminPanel() {
+            if (!isAdmin) return;
+            
+            // Обновляем статистику
+            const totalUsers = users.length;
+            const premiumUsers = users.filter(user => user.tariff !== 'basic').length;
+            const activeUsers = users.filter(user => {
+                const lastActive = new Date(user.lastActive);
+                const today = new Date();
+                return lastActive.toDateString() === today.toDateString();
+            }).length;
+            const totalDreams = Object.values(dreams).reduce((sum, userDreams) => sum + userDreams.length, 0);
+            
+            totalUsersEl.textContent = totalUsers;
+            premiumUsersEl.textContent = premiumUsers;
+            activeUsersEl.textContent = activeUsers;
+            totalDreamsEl.textContent = totalDreams;
+            
+            // Обновляем таблицу пользователей
+            updateUsersTable();
+        }
+
+        // Обновление таблицы пользователей
+        function updateUsersTable() {
+            const searchTerm = adminSearch.value.toLowerCase();
+            const filteredUsers = users.filter(user => 
+                user.name.toLowerCase().includes(searchTerm) ||
+                user.phone.includes(searchTerm) ||
+                user.tariff.includes(searchTerm)
+            );
+            
+            usersTableBody.innerHTML = '';
+            
+            filteredUsers.forEach(user => {
+                const dreamCount = dreams[user.id] ? dreams[user.id].length : 0;
+                const tariff = TARIFFS[user.tariff] || TARIFFS.basic;
+                
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${user.id}</td>
+                    <td>${user.name}</td>
+                    <td>${user.phone}</td>
+                    <td>
+                        <span style="
+                            padding: 4px 8px; 
+                            border-radius: 4px; 
+                            font-size: 12px;
+                            background-color: ${user.tariff === 'premium' ? 'var(--accent)' : user.tariff === 'yearly' ? 'var(--success)' : '#64748b'};
+                            color: white;
+                        ">
+                            ${tariff.name}
+                        </span>
+                    </td>
+                    <td>${user.registrationDate}</td>
+                    <td>${dreamCount}</td>
+                    <td>
+                        <div class="user-actions">
+                            <button class="action-btn edit-btn" onclick="editUser(${user.id})">Редакт.</button>
+                            <button class="action-btn delete-btn" onclick="deleteUser(${user.id})">Удалить</button>
+                        </div>
+                    </td>
+                `;
+                usersTableBody.appendChild(row);
+            });
+        }
+
+        // Функции для работы с пользователями
+        function editUser(userId) {
+            const user = users.find(u => u.id === userId);
+            if (user) {
+                const newTariff = prompt('Изменить тариф пользователя (basic/premium/yearly):', user.tariff);
+                if (newTariff && ['basic', 'premium', 'yearly'].includes(newTariff)) {
+                    user.tariff = newTariff;
+                    user.monthlyUsage = 0;
+                    localStorage.setItem('users', JSON.stringify(users));
+                    updateAdminPanel();
+                    showNotification('Тариф пользователя обновлен!', 'success');
+                }
+            }
+        }
+
+        function deleteUser(userId) {
+            if (confirm('Вы уверены, что хотите удалить этого пользователя?')) {
+                users = users.filter(u => u.id !== userId);
+                delete dreams[userId];
+                localStorage.setItem('users', JSON.stringify(users));
+                localStorage.setItem('dreams', JSON.stringify(dreams));
+                updateAdminPanel();
+                showNotification('Пользователь удален!', 'success');
+            }
+        }
+
+        // Экспорт данных
+        function exportData() {
+            const data = {
+                users: users,
+                dreams: dreams,
+                exportDate: new Date().toISOString()
+            };
+            
+            const dataStr = JSON.stringify(data, null, 2);
+            const dataBlob = new Blob([dataStr], {type: 'application/json'});
+            
+            const link = document.createElement('a');
+            link.href = URL.createObjectURL(dataBlob);
+            link.download = `sonnik_data_${new Date().toISOString().split('T')[0]}.json`;
+            link.click();
+        }
+
+        // Уведомления
+        function showNotification(message, type = 'info') {
+            // В реальном приложении можно использовать toast-уведомления
+            console.log(`${type.toUpperCase()}: ${message}`);
+            alert(message);
+        }
+
+        // Modal Functions
+        function openModal(modal) {
+            modal.style.display = 'flex';
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal(modal) {
+            modal.style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        // Event Listeners
+        document.addEventListener('DOMContentLoaded', initApp);
+
+        startChatBtn.addEventListener('click', () => {
+            document.getElementById('chat').scrollIntoView({ behavior: 'smooth' });
+            if (!isAuthenticated) {
+                openModal(loginModal);
+            } else {
+                messageInput.focus();
+            }
+        });
+
+        sendBtn.addEventListener('click', sendMessage);
+
+        messageInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter' && !e.shiftKey) {
+                e.preventDefault();
+                sendMessage();
+            }
+        });
+
+        // Переключение между модальными окнами
+        switchToRegister.addEventListener('click', (e) => {
+            e.preventDefault();
+            closeModal(loginModal);
+            openModal(registerModal);
+        });
+
+        switchToLogin.addEventListener('click', (e) => {
+            e.preventDefault();
+            closeModal(registerModal);
+            openModal(loginModal);
+        });
+
+        closeModalButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                closeModal(loginModal);
+                closeModal(registerModal);
+                closeModal(adminLoginModal);
+                closeModal(paymentModal);
+            });
+        });
+
+        window.addEventListener('click', (e) => {
+            if (e.target === loginModal) closeModal(loginModal);
+            if (e.target === registerModal) closeModal(registerModal);
+            if (e.target === adminLoginModal) closeModal(adminLoginModal);
+            if (e.target === paymentModal) closeModal(paymentModal);
+        });
+
+        // Поиск в админ-панели
+        adminSearch.addEventListener('input', updateAdminPanel);
+
+        // Кнопки админ-панели
+        exportDataBtn.addEventListener('click', exportData);
+        refreshDataBtn.addEventListener('click', updateAdminPanel);
+
+        // Form Submissions
+        loginForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const phone = document.getElementById('phone').value;
+            const password = document.getElementById('password').value;
+            
+            const user = users.find(u => u.phone === phone && u.password === password);
+            if (user) {
+                login(user);
+            } else {
+                showNotification("Неверный номер телефона или пароль!", "error");
+            }
+        });
+
+        registerForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const name = document.getElementById('regName').value;
+            const birthdate = document.getElementById('regBirthdate').value;
+            const phone = document.getElementById('regPhone').value;
+            const password = document.getElementById('regPassword').value;
+            const confirmPassword = document.getElementById('regConfirmPassword').value;
+            
+            if (password !== confirmPassword) {
+                showNotification("Пароли не совпадают!", "error");
+                return;
+            }
+            
+            if (users.find(u => u.phone === phone)) {
+                showNotification("Пользователь с таким номером телефона уже существует!", "error");
+                return;
+            }
+            
+            const userData = {
+                name: name,
+                phone: phone,
+                birthdate: birthdate,
+                password: password
+            };
+            
+            register(userData);
+        });
+
+        adminLoginForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const username = document.getElementById('adminUsername').value;
+            const password = document.getElementById('adminPassword').value;
+            
+            if (username === ADMIN_CREDENTIALS.username && password === ADMIN_CREDENTIALS.password) {
+                adminLogin();
+            } else {
+                showNotification("Неверные учетные данные администратора!", "error");
+            }
+        });
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('nav a').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                if (targetId !== '#') {
+                    document.querySelector(targetId).scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Сделаем функции глобальными для использования в onclick
+        window.editUser = editUser;
+        window.deleteUser = deleteUser;
+        window.selectTariff = selectTariff;
+        window.processPayment = processPayment;
+    </script>
+</body>
+</html>
